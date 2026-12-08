@@ -1,0 +1,93 @@
+{
+    "tasks": [
+        {
+            "type": "shell",
+            "label": "generate_release",
+            "detail": "Generate ninja build files for the release config",
+            "command": "python",
+            "args": [
+                "${workspaceFolder}/build/build.py",
+                "release"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": false
+            },
+            "problemMatcher": "$python"
+        },
+        {
+            "type": "shell",
+            "label": "generate_debug",
+            "detail": "Generate ninja build files for the debug config",
+            "command": "python",
+            "args": [
+                "${workspaceFolder}/build/build.py",
+                "debug"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": false
+            }
+        },
+        {
+            "type": "shell",
+            "label": "generate_all",
+            "detail": "Generate ninja build files across all configs",
+            "command": "python",
+            "args": ["${workspaceFolder}/build/build.py"],
+            "group": {
+                "kind": "build",
+                "isDefault": false
+            }
+        },
+        {
+            "type": "shell",
+            "label": "build_release",
+            "detail": "Build the release config",
+            "dependsOn": "generate_release",
+            "command": "ninja",
+            "args": [
+                "-C",
+                "${workspaceFolder}/build/ninja",
+                "-f",
+                "release.ninja"
+            ],
+            "problemMatcher": "$gcc",
+            "group": {
+                "kind": "build",
+                "isDefault": false
+            }
+        },
+        {
+            "type": "shell",
+            "label": "build_debug",
+            "detail": "Build the debug config",
+            "dependsOn": "generate_debug",
+            "command": "ninja",
+            "args": [
+                "-C",
+                "${workspaceFolder}/build/ninja",
+                "-f",
+                "debug.ninja"
+            ],
+            "problemMatcher": "$gcc",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        },
+        {
+            "label": "run_release",
+            "detail": "Run the release output",
+            "type": "shell",
+            "dependsOn": "build_release",
+            "command": "${workspaceFolder}/out/release/project.exe",
+            "args": [],
+            "group": {
+                "kind": "test",
+                "isDefault": false
+            }
+        },
+    ],
+    "version": "2.0.0"
+}

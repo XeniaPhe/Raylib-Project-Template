@@ -1,0 +1,37 @@
+{
+	"folders": [
+		{
+			"path": "."
+		}
+	],
+	"settings": {
+		"actionButtons": {
+			"commands": [
+				{
+					"name": "🥷🏻",
+					"tooltip": "Generate all ninja files",
+					"useVsCodeApi": true,
+					"command": "workbench.action.tasks.runTask",
+					"args": ["generate_all"],
+				},
+				{
+					"name": "🚀",
+					"tooltip": "Run the release output",
+					"useVsCodeApi": true,
+					"command": "workbench.action.tasks.runTask",
+					"args": ["run_release"],
+				},
+				{
+					"name": "🛠️",
+					"tooltip": "Run the debug output through the active launch config",
+					"useVsCodeApi": true,
+					"command": "workbench.action.debug.start",
+					"args": []
+				},
+			],
+			"defaultColor": "white",
+			"reloadButton": "♻️",
+			"loadNpmCommands": false
+		},
+	}
+}

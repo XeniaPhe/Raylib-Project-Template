@@ -1,0 +1,30 @@
+target_name: project
+target_type: executable
+cstd: c17
+cc: gcc
+
+common_ldflags: &common_ldflags
+  - "-lraylib"
+  - "-lopengl32"
+  - "-lgdi32"
+  - "-lwinmm"
+  - "-luser32"
+  - "-lshell32"
+
+configs:
+  release:
+    cflags:
+      - "-O3"
+      - "-Wall"
+      - "-Wextra"
+      - "-DNDEBUG"
+    ldflags:
+      - *common_ldflags
+  debug:
+    cflags:
+      - "-g3"
+      - "-O0"
+      - "-Wall"
+      - "-Wextra"
+    ldflags:
+      - *common_ldflags
